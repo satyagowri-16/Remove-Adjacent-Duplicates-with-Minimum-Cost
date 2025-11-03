@@ -1,0 +1,24 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+class Solution {
+public:
+    int minCost(string colors, vector<int>& neededTime) {
+        int sum = 0;
+        for (int i = 1; i < colors.size(); i++) {
+            if (colors[i] == colors[i - 1]) {
+                sum += min(neededTime[i], neededTime[i - 1]);
+                neededTime[i] = max(neededTime[i], neededTime[i - 1]);
+            }
+        }
+        return sum;
+    }
+};
+
+int main() {
+    string colors = "abaac";
+    vector<int> time = {1, 2, 3, 4, 5};
+    Solution obj;
+    cout << obj.minCost(colors, time);
+    return 0;
+}
